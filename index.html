@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 class="title">PLAY A GAME !!!</h1>
+<div class="container">
+    <button id="rock" class="play">Rock</button>
+    <button id="paper" class="play">Paper</button>
+    <button id="scissors" class="play">Scissors</button>
+</div>
+
+<div class="text">
+    <div id="result">Results:</div>
+    <div id="endResult"></div>
+    <div id="score">Score:</div>
+</div>
+
+
+
+<script>
+
+const removeFromArray = function(array1, ...args) {
+    let i = 0;
+
+    while (i < array1.length) {
+        if (args.includes(array1[i])) {
+            array1.splice(i, 1);
+        } else {
+            i++;
+        }
+    }
+
+    return array1;
+};
+ 
+
+
+    //rock - paper - scissors //
+    let computerChoice
+
+        function getComputerChoice(){
+            let generated = Math.random();
+                    if (generated < 0.33) {
+                        computerChoice = "ROCK";
+                    } else if (generated > 0.33 && generated < 0.66) {
+                        computerChoice = "PAPER";
+                    } else if (generated > 0.66) {
+                        computerChoice = "SCISSORS";
+            }
+            return computerChoice;
+        }
+
+        const result = document.getElementById("result")
+        const score = document.getElementById("score")
+        const endResult = document.getElementById("endResult")
+
+
+        const rock = document.getElementById("rock")
+        const paper = document.getElementById("paper")
+        const scissors = document.getElementById("scissors")
+
+        rock.addEventListener("click", rockChoice)
+        paper.addEventListener("click", paperChoice)
+        scissors.addEventListener("click", scissorsChoice)
+
+    let humanChoice
+
+        function rockChoice(){
+            humanChoice = "ROCK";
+            playRound();
+        }
+        function paperChoice(){
+            humanChoice = "PAPER";
+            playRound();
+        }
+        function scissorsChoice(){
+            humanChoice = "SCISSORS";
+            playRound();
+        }
+
+    let humanScore = 0
+    let computerScore = 0
+    let resultMessage = ''
+    let scoreMessage = ''
+
+        function playRound(){
+            let computerChoice = getComputerChoice()
+            let endResultMessage = ''
+                if (humanChoice == 'PAPER' && computerChoice == 'ROCK' 
+                    || humanChoice == 'ROCK' && computerChoice == 'SCISSORS'
+                    || humanChoice == 'SCISSORS' && computerChoice == 'PAPER') {
+                    humanScore++;
+                    resultMessage = 'You win a point!';
+                    scoreMessage = humanScore +' - '+ computerScore;
+                            if (humanScore === 3) {
+                            resultMessage = '';
+                            endResultMessage = 'YOU WON THE GAME!';
+                            humanScore = 0;
+                            computerScore = 0; }
+                } else if ((humanChoice == 'PAPER' && computerChoice == 'PAPER' )
+                            || (humanChoice == 'ROCK' && computerChoice == 'ROCK') 
+                            || (humanChoice == 'SCISSORS' && computerChoice == 'SCISSORS')) {
+                    resultMessage = 'Its a tie! ';
+                    scoreMessage = humanScore +' - '+ computerScore;
+                } else if ((humanChoice == 'PAPER' && computerChoice == 'SCISSORS' )
+                            || (humanChoice == 'ROCK' && computerChoice == 'PAPER') 
+                            || (humanChoice == 'SCISSORS' && computerChoice == 'ROCK')) {
+                    computerScore++;
+                    resultMessage = 'You lost this round :(' 
+                    scoreMessage = humanScore +' - '+ computerScore;
+                            if (computerScore === 3) {
+                            resultMessage = '';
+                            endResultMessage = "YOU LOST THE GAME!"
+                            humanScore = 0;
+                            computerScore = 0; }
+            }
+                result.innerText = resultMessage;
+                score.innerText = "Score: " + scoreMessage;
+                endResult.innerText = endResultMessage;
+                return resultMessage + ' ' + scoreMessage + ' ' + endResultMessage
+        }
+
+        setTimeout( () => console.log("PLAY A GAME WITH ME"), 1000);
+          
+</script>
+</body>
+</html>
